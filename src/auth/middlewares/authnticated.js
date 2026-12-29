@@ -1,4 +1,5 @@
 import jwt from "jsonwebtoken";
+import { ROLES } from "../../constants/constants.js";
 
 const getCookieToken = (cookieHeader) => {
   const tokenCookie = cookieHeader
@@ -40,14 +41,14 @@ export const authenticated = (req, res, next) => {
         message: "Invalid or expired authentication token",
       });
     }
-
+  
     return next(error);
   }
 
   if (
     typeof payload !== "object" ||
     typeof payload.id !== "string" ||
-    !["super_admin", "clinic_admin", "employee"].includes(payload.role)
+    ![ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.CASHIER].includes(payload.role)
   ) {
     return res.status(401).json({
       success: false,
@@ -61,7 +62,6 @@ export const authenticated = (req, res, next) => {
     name: payload.name,
     email: payload.email,
     tenantId: payload.tenantId,
-    queueId: payload.role === "employee" ? payload.queueId : null
   };
   return next();
 };
