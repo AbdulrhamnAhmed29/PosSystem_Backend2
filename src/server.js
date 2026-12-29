@@ -6,6 +6,7 @@ import { connectDb } from "./config/db.js";
 import { AuthRoutes } from "./auth/routes.js";
 import { AppError } from "./errors/Error.js";
 import userRouter from "./features/users/routes.js";
+import tenantRouter from "./features/tenants/routes.js";
 
 
 export const app = express();
@@ -20,6 +21,7 @@ app.use(
 );
 app.use("/api/auth", AuthRoutes);
 app.use("/api/users", userRouter);
+app.use("/api/tenants", tenantRouter);
 
 
 app.use((error, req, res, next) => {
