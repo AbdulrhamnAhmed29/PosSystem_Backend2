@@ -4,3 +4,8 @@ export const ROLES = {
     CASHIER: "cashier"
 
 }
+export const TENANT_STATUS = {
+    ACTIVE: "active",
+    SUSPENDED: "suspended"
+
+}

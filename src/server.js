@@ -7,6 +7,8 @@ import { AuthRoutes } from "./auth/routes.js";
 import { AppError } from "./errors/Error.js";
 import userRouter from "./features/users/routes.js";
 import tenantRouter from "./features/tenants/routes.js";
+import categoryRouter from "./features/categories/routes.js";
+import brandRouter from "./features/brands/routes.js";
 
 
 export const app = express();
@@ -22,6 +24,8 @@ app.use(
 app.use("/api/auth", AuthRoutes);
 app.use("/api/users", userRouter);
 app.use("/api/tenants", tenantRouter);
+app.use("/api/categories", categoryRouter);
+app.use("/api/brands", brandRouter);
 
 
 app.use((error, req, res, next) => {
