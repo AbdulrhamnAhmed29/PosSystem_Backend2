@@ -4,6 +4,9 @@ import express from "express";
 import { ZodError } from "zod";
 import { connectDb } from "./config/db.js";
 import { AuthRoutes } from "./auth/routes.js";
+import { AppError } from "./errors/Error.js";
+import userRouter from "./features/users/routes.js";
+
 
 export const app = express();
 app.use(express.json());
@@ -16,6 +19,8 @@ app.use(
     })
 );
 app.use("/api/auth", AuthRoutes);
+app.use("/api/users", userRouter);
+
 
 app.use((error, req, res, next) => {
     if (error instanceof ZodError) {
@@ -25,6 +30,12 @@ app.use((error, req, res, next) => {
                 field: path.join("."),
                 message,
             })),
+        });
+    }
+    if (error instanceof AppError) {
+        return res.status(error.statusCode).json({
+            success: false,
+            message: error.message,
         });
     }
     console.error(error);
