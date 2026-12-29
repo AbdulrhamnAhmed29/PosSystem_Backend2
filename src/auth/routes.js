@@ -1,17 +1,20 @@
 import { Router } from "express";
 import { validateBody } from "../middlewares/middlewares.js";
 
-import { loginController } from "./controllers/loginController.js";
-import { registerController } from "./controllers/registerController.js";
 import { loginSchema } from "./validators/loginValidation.js";
-import { logoutController } from "./controllers/logoutController.js";
+import { AuthControllers } from "./controllers/auth.controllers.js";
 
 export const AuthRoutes = Router();
+const authControllers = new AuthControllers();
 
 AuthRoutes.post(
   "/register",
   // validateBody(createUserSchema),
-  registerController
+  authControllers.registerController.bind(authControllers)
 );
-AuthRoutes.post("/login", validateBody(loginSchema), loginController);
-AuthRoutes.post("/logout", logoutController);
+AuthRoutes.post(
+  "/login",
+  validateBody(loginSchema),
+  authControllers.loginController.bind(authControllers)
+);
+AuthRoutes.post("/logout", authControllers.logoutController.bind(authControllers));
