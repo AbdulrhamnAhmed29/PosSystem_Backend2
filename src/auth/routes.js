@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { validateBody } from "../middlewares/createMiddlewares.js";
-import { createUserSchema } from "../features/users/validators/userValidation.js";
+import { validateBody } from "../middlewares/middlewares.js";
+
 import { loginController } from "./controllers/loginController.js";
 import { registerController } from "./controllers/registerController.js";
 import { loginSchema } from "./validators/loginValidation.js";
@@ -10,7 +10,7 @@ export const AuthRoutes = Router();
 
 AuthRoutes.post(
   "/register",
-  validateBody(createUserSchema),
+  // validateBody(createUserSchema),
   registerController
 );
 AuthRoutes.post("/login", validateBody(loginSchema), loginController);

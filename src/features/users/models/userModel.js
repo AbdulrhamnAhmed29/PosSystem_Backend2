@@ -15,18 +15,20 @@ const userSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
     },
- 
+
     password: {
       type: String,
       required: true,
       select: false,
     },
-
-
+    tenantId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Tenant",
+    },
     role: {
       type: String,
-      enum: ["super_admin", "clinic_admin", "employee"],
-      default: "employee",
+      enum: ["super_admin", "admin", "cashier"],
+      default: "cashier",
     },
     // tenantId: {
     //   type: mongoose.Schema.Types.ObjectId,
