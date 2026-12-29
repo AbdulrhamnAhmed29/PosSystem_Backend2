@@ -8,6 +8,9 @@ const categorySchema = new mongoose.Schema({
         index: true,
     },
     name: { type: String, required: true, trim: true },
-    slug: { type: String, unique: true, lowercase: true },
+    slug: { type: String, required: true, lowercase: true },
 }, { timestamps: true });
+
+categorySchema.index({ tenantId: 1, slug: 1 }, { unique: true });
+
 export const Category = mongoose.model("Category", categorySchema)
